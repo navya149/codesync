@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeSync — Real-time Collaborative Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <nav class="landing-nav">
+    <div class="logo">
+      <span class="logo-bracket">{</span>
+      <span class="logo-text">CodeSync</span>
+      <span class="logo-bracket">}</span>
+    </div>
+    <div class="nav-tag">v1.0</div>
+  </nav>
+
+  <main class="hero">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Real-time collaboration
+    </div>
+
+    <h1 class="hero-title">
+      Code together,<br />
+      <span class="accent">build faster.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Share a room ID. Everyone joins. Changes sync instantly.<br />No accounts. No setup. Just code.
+    </p>
+
+    <div class="card">
+      <div class="card-inner">
+        <div class="input-group">
+          <label for="username">Your Name</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="e.g. alice_dev"
+            autocomplete="off"
+            maxlength="20"
+          />
+        </div>
+
+        <div class="divider">
+          <span>choose an action</span>
+        </div>
+
+        <div class="actions">
+          <button id="createBtn" class="btn btn-primary" disabled>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Create Room
+          </button>
+
+          <div class="join-row">
+            <input
+              type="text"
+              id="roomId"
+              placeholder="Room ID (6 chars)"
+              autocomplete="off"
+              maxlength="6"
+              class="room-input"
+            />
+            <button id="joinBtn" class="btn btn-secondary" disabled>
+              Join
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="error-msg" class="error-msg"></div>
+      </div>
+    </div>
+
+    <div class="feature-pills">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        Live cursor sync
+      </div>
+      <div class="pill">
+        <span class="pill-dot"></span>
+        Multi-language
+      </div>
+      <div class="pill">
+        <span class="pill-dot"></span>
+        Instant join
+      </div>
+    </div>
+  </main>
+
+  <footer class="landing-footer">
+    <code class="footer-code">// no signup required</code>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeSync — Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="/" class="logo-sm">
+        <span class="logo-bracket">{</span><span class="logo-text">CS</span><span class="logo-bracket">}</span>
+      </a>
+      <div class="nav-divider"></div>
+      <div class="room-badge">
+        <span class="room-label">ROOM</span>
+        <span id="roomIdDisplay" class="room-id">——————</span>
+        <button id="copyBtn" class="icon-btn" title="Copy Room ID">
+          <svg id="copyIcon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M2 10V2.5A.5.5 0 0 1 2.5 2H10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <svg id="checkIcon" class="hidden" width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2.5 7l3.5 3.5 5.5-6" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-center">
+      <div id="statusDot" class="status-dot connecting"></div>
+      <span id="statusText" class="status-text">Connecting…</span>
+    </div>
+
+    <div class="nav-right">
+      <select id="langSelect" class="lang-select">
+        <option value="javascript">JavaScript</option>
+        <option value="typescript">TypeScript</option>
+        <option value="python">Python</option>
+        <option value="java">Java</option>
+        <option value="cpp">C++</option>
+        <option value="c">C</option>
+        <option value="rust">Rust</option>
+        <option value="go">Go</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="json">JSON</option>
+        <option value="sql">SQL</option>
+        <option value="bash">Bash</option>
+        <option value="markdown">Markdown</option>
+      </select>
+      <button id="runBtn" class="btn-run">
+        <svg id="runIcon" width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path d="M3 2l8 4.5L3 11V2z" fill="currentColor"/>
+        </svg>
+        <svg id="runSpinner" class="hidden spin" width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="20" stroke-dashoffset="10" stroke-linecap="round"/>
+        </svg>
+        <span id="runLabel">Run</span>
+      </button>
+      <button id="leaveBtn" class="btn-leave">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M5 2H2.5A.5.5 0 0 0 2 2.5v9a.5.5 0 0 0 .5.5H5M9 10l3-3-3-3M12 7H5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Leave
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Layout ── -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Collaborators</span>
+        <span id="userCount" class="user-count">0</span>
+      </div>
+      <div id="userList" class="user-list"></div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-label">Session</div>
+        <div id="sessionTimer" class="session-timer">00:00</div>
+      </div>
+    </aside>
+
+    <!-- Editor Area -->
+    <div class="editor-wrap">
+      <div class="editor-toolbar">
+        <div class="editor-tabs">
+          <div class="editor-tab active" id="activeTab">main.js</div>
+        </div>
+        <div class="editor-meta">
+          <span id="charCount" class="meta-item">0 chars</span>
+          <span id="lineCount" class="meta-item">1 line</span>
+        </div>
+      </div>
+
+      <div class="editor-body">
+        <div class="line-numbers" id="lineNumbers">
+          <span>1</span>
+        </div>
+        <textarea
+          id="codeEditor"
+          class="code-editor"
+          spellcheck="false"
+          autocorrect="off"
+          autocapitalize="off"
+          placeholder="// Start typing to collaborate in real-time…"
+        ></textarea>
+      </div>
+
+      <!-- Output Panel -->
+      <div id="outputPanel" class="output-panel hidden">
+        <div class="output-header">
+          <div class="output-header-left">
+            <span class="output-title">Output</span>
+            <span id="outputBadge" class="output-badge"></span>
+          </div>
+          <div class="output-header-right">
+            <div class="stdin-wrap">
+              <label class="stdin-label">stdin</label>
+              <input type="text" id="stdinInput" class="stdin-input" placeholder="program input…" />
+            </div>
+            <button id="clearOutputBtn" class="output-action-btn" title="Clear output">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button id="closeOutputBtn" class="output-action-btn" title="Close panel">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M9 3L3 9M3 3l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="outputContent" class="output-content">
+          <span class="output-placeholder">Press Run ▶ to execute your code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Notification Toast ── -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

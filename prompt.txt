@@ -1,0 +1,28 @@
+Let's build a real-time collaborative code editor project called CodeSync. 
+
+TECH STACK:
+- Backend: Node.js + Express + Socket.IO
+- Frontend: Plain HTML + CSS + JavaScript (NO React, NO frameworks)
+
+PROJECT STRUCTURE:
+codesync/
+  server.js
+  package.json
+  public/
+    index.html
+    editor.html
+    style.css
+    editor.css
+    landing.js
+    editor.js
+
+DESIGN REQUIREMENTS:
+- Dark theme with background color #0a0a0f
+- Accent color: bright green #00ff88
+- Font: use JetBrains Mono from Google Fonts for code, and Syne for UI text
+- The editor textarea should look like a real code editor (dark background, monospace font, line-number feel)
+- Sidebar width 220px on the left
+- Navbar at top 56px height
+- Make it look professional and modern, not basic
+
+Please initialize the folder structure, create these empty files, and completely write the code for style.css and editor.css according to the design rules. Do not leave any placeholder comments.

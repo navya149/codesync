@@ -1,0 +1,5 @@
+[phases.setup]
+nixPkgs = ["nodejs_20", "gcc", "python3", "jdk17", "go", "rustc", "cargo", "bash"]
+
+[start]
+cmd = "node server.js"
